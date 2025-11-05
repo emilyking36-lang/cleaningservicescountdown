@@ -1,0 +1,29 @@
+<div style="font-family:'Public Sans','Segoe UI',sans-serif;text-align:center;padding:20px;background-color:#f5f9fc;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,0.1);max-width:400px;margin:auto;">
+  <h2 style="color:#003366;margin-bottom:10px;">Countdown to 2026</h2>
+  <div id="countdown" style="font-size:2rem;font-weight:700;color:#d32f2f;margin-bottom:10px;"></div>
+  <div id="currentTime" style="font-size:1rem;color:#555;"></div>
+</div>
+
+<script>
+// === CONFIGURATION ===
+const targetDate = new Date("2026-01-01"); // 🎯 target date
+const skipWeekends = true; // skip Saturdays & Sundays
+const skipHolidays = [     // optional NSW public holidays (YYYY-MM-DD)
+  "2025-12-25", // Christmas Day
+  "2025-12-26", // Boxing Day
+  "2026-01-01"  // New Year’s Day
+];
+
+// === FUNCTIONS ===
+function isSkippedDay(date) {
+  const day = date.getDay();
+  const dateStr = date.toISOString().split("T")[0];
+  return (skipWeekends && (day === 0 || day === 6)) || skipHolidays.includes(dateStr);
+}
+
+function countWorkdaysBetween(start, end) {
+  let count = 0;
+  let current = new Date(start);
+  while (current < end) {
+    if (!isSkippedDay(current)) count++;
+    current.setDate(current.get
